@@ -1,0 +1,15 @@
+node_modules/
+dist/
+tools/
+state-demo/
+state-local/
+state-devnet/
+state-shot/
+state-dbg/
+.localnet*/
+state-*.log
+*.log
+tmp-crop-*.png
+probe*.mjs
+dbg.mjs
+t.mjs

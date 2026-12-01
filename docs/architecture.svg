@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760" width="1240" height="760" font-family="ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0c11"/>
+      <stop offset="1" stop-color="#0d1016"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6478"/>
+    </marker>
+    <marker id="arrowMint" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6ef2b0"/>
+    </marker>
+    <style>
+      .box { fill: #11141b; stroke: #232937; stroke-width: 1.2; rx: 14; }
+      .box-hi { fill: #12211c; stroke: #2c4a3d; }
+      .t { fill: #e8ecf3; font-size: 14; font-weight: 600; }
+      .s { fill: #8892a4; font-size: 11.5; }
+      .mono { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; fill: #9fb0c8; }
+      .lbl { fill: #5b6478; font-size: 10.5; letter-spacing: .08em; text-transform: uppercase; }
+      .edge { stroke: #3a4358; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+      .edge-mint { stroke: #2f6b52; stroke-width: 1.4; fill: none; marker-end: url(#arrowMint); }
+      .chip { fill: #0d1017; stroke: #232937; }
+      .chipt { fill: #9fb0c8; font-size: 10px; font-family: ui-monospace, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1240" height="760" fill="url(#bg)"/>
+  <text x="40" y="46" class="t" font-size="18">Perp Copilot — architecture</text>
+  <text x="40" y="68" class="s">One sentence in, a risk-checked order and an on-chain receipt out. Phoenix perpetuals, Solana.</text>
+
+  <!-- user -->
+  <rect x="40" y="110" width="250" height="96" class="box"/>
+  <text x="60" y="140" class="lbl">trader</text>
+  <text x="60" y="164" class="t">“long SOL 5 SOL at 3x,</text>
+  <text x="60" y="183" class="t">stop at 68”</text>
+  <text x="60" y="200" class="s">English or Chinese, any phrasing</text>
+
+  <!-- dashboard -->
+  <rect x="40" y="236" width="250" height="150" class="box"/>
+  <text x="60" y="264" class="lbl">dashboard</text>
+  <text x="60" y="286" class="t">web/ · vanilla JS</text>
+  <text x="60" y="308" class="s">position · PnL · liquidation bar</text>
+  <text x="60" y="326" class="s">risk meters · hard limits</text>
+  <text x="60" y="344" class="s">agent log · attestation list</text>
+  <text x="60" y="368" class="mono">poll /api/state · 3s</text>
+
+  <!-- api -->
+  <rect x="340" y="236" width="230" height="150" class="box"/>
+  <text x="360" y="264" class="lbl">http api</text>
+  <text x="360" y="286" class="t">src/server.ts</text>
+  <text x="360" y="308" class="s">POST /api/command</text>
+  <text x="360" y="326" class="s">GET /api/state · /api/markets</text>
+  <text x="360" y="344" class="s">POST /api/demo/shock (demo only)</text>
+  <text x="360" y="368" class="mono">node:http, no framework</text>
+
+  <!-- copilot -->
+  <rect x="620" y="236" width="250" height="150" class="box-hi"/>
+  <text x="640" y="264" class="lbl" fill="#6ef2b0">copilot loop</text>
+  <text x="640" y="286" class="t">src/agent/copilot.ts</text>
+  <text x="640" y="308" class="s">parse → decide → execute → attest</text>
+  <text x="640" y="326" class="s">runs the stop monitor every 6s</text>
+  <text x="640" y="344" class="s">every turn stored in state/turns.jsonl</text>
+  <text x="640" y="368" class="mono">latency ~40–200 ms</text>
+
+  <!-- parser -->
+  <rect x="340" y="430" width="230" height="140" class="box"/>
+  <text x="360" y="458" class="lbl">intent parser</text>
+  <text x="360" y="480" class="t">src/nlu/parser.ts</text>
+  <text x="360" y="502" class="s">deterministic slot filling</text>
+  <text x="360" y="520" class="s">size · notional · margin · leverage</text>
+  <text x="360" y="538" class="s">stop · limit · fraction · policy</text>
+  <text x="360" y="556" class="s">every slot traced for audit</text>
+
+  <!-- risk engine -->
+  <rect x="620" y="430" width="250" height="140" class="box-hi"/>
+  <text x="640" y="458" class="lbl" fill="#6ef2b0">hard risk engine</text>
+  <text x="640" y="480" class="t">src/risk/</text>
+  <text x="640" y="502" class="s">leverage cap · notional cap</text>
+  <text x="640" y="520" class="s">risk-at-stop · daily loss stop</text>
+  <text x="640" y="538" class="s">stop↔liquidation buffer · margin</text>
+  <text x="640" y="556" class="s">slippage vs live book</text>
+
+  <!-- paper broker -->
+  <rect x="620" y="618" width="250" height="112" class="box"/>
+  <text x="640" y="646" class="lbl">execution</text>
+  <text x="640" y="668" class="t">src/broker/paper.ts</text>
+  <text x="640" y="690" class="s">fills walk the real Phoenix book</text>
+  <text x="640" y="708" class="s">taker fee · PnL · liquidation · stops</text>
+
+  <!-- phoenix api -->
+  <rect x="930" y="430" width="270" height="140" class="box"/>
+  <text x="950" y="458" class="lbl">phoenix mainnet</text>
+  <text x="950" y="480" class="t">perp-api.phoenix.trade</text>
+  <text x="950" y="502" class="s">markets · leverage tiers · fees</text>
+  <text x="950" y="520" class="s">mark price · order book · funding</text>
+  <text x="950" y="538" class="s">read-only, no key, no funds</text>
+  <text x="950" y="556" class="mono">GET /v1/view/exchange/markets</text>
+
+  <!-- rise sdk -->
+  <rect x="930" y="618" width="270" height="112" class="box"/>
+  <text x="950" y="646" class="lbl">order construction</text>
+  <text x="950" y="668" class="t">Rise SDK · @ellipsis-labs/rise</text>
+  <text x="950" y="690" class="s">real PlaceMarketOrder instruction</text>
+  <text x="950" y="708" class="mono">program EtrnLzgb…cjWih · 10 accounts</text>
+
+  <!-- solana -->
+  <rect x="340" y="618" width="230" height="112" class="box"/>
+  <text x="360" y="646" class="lbl">solana</text>
+  <text x="360" y="668" class="t">src/chain/ledger.ts</text>
+  <text x="360" y="690" class="s">SPL collateral vault (deposit/withdraw)</text>
+  <text x="360" y="708" class="s">memo attestation per decision</text>
+
+  <!-- edges -->
+  <path d="M165 206 L165 236" class="edge"/>
+  <path d="M290 310 L340 310" class="edge"/>
+  <path d="M570 300 L620 300" class="edge"/>
+  <path d="M455 386 L455 430" class="edge"/>
+  <path d="M570 490 L620 490" class="edge"/>
+  <path d="M745 386 L745 430" class="edge-mint"/>
+  <path d="M745 570 L745 618" class="edge"/>
+  <path d="M870 480 L930 480" class="edge"/>
+  <path d="M870 668 L930 668" class="edge"/>
+  <path d="M620 664 L570 664" class="edge-mint"/>
+
+  <!-- legend -->
+  <rect x="40" y="430" width="250" height="300" class="box"/>
+  <text x="60" y="458" class="lbl">what is real in the demo</text>
+  <text x="60" y="486" class="s">• Phoenix market data, fees and</text>
+  <text x="60" y="503" class="s">  size tiers are the live venue's.</text>
+  <text x="60" y="528" class="s">• Fills, PnL and liquidation use</text>
+  <text x="60" y="545" class="s">  the venue's own math.</text>
+  <text x="60" y="570" class="s">• Collateral and every order</text>
+  <text x="60" y="587" class="s">  memo are real Solana txs.</text>
+  <text x="60" y="612" class="s">• The Phoenix order instruction</text>
+  <text x="60" y="629" class="s">  is built by the official SDK.</text>
+  <text x="60" y="660" class="lbl">what is not (yet)</text>
+  <text x="60" y="684" class="s">• No real order is sent to the</text>
+  <text x="60" y="701" class="s">  venue: that needs a funded</text>
+  <text x="60" y="718" class="s">  Phoenix trader account.</text>
+
+  <!-- chips -->
+  <rect x="40" y="110" width="0" height="0" class="chip"/>
+</svg>

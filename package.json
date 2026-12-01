@@ -1,0 +1,25 @@
+{
+  "name": "perp-copilot",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Natural-language risk copilot for Phoenix perpetuals on Solana",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/server.js",
+    "demo": "node dist/scripts/demo.js",
+    "test": "node --test dist/tests/*.test.js",
+    "e2e:local": "node dist/scripts/e2e-local.js",
+    "e2e:devnet": "node dist/scripts/e2e-devnet.js",
+    "verify": "npm run build && node --test dist/tests/*.test.js"
+  },
+  "dependencies": {
+    "@ellipsis-labs/rise": "^0.11.1",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.3"
+  }
+}
