@@ -101,6 +101,8 @@ async function main(): Promise<void> {
             wallet: ledger?.address,
             explorerBase: CLUSTER === 'devnet' ? 'https://explorer.solana.com' : undefined,
             now: new Date().toISOString(),
+            marksUpdatedAt: markets.updatedAt ? new Date(markets.updatedAt).toISOString() : undefined,
+            marksStale: markets.isStale(),
           });
         }
         if (url.pathname === '/api/markets') {

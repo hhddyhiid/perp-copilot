@@ -292,6 +292,8 @@ async function refresh() {
     renderAttestations(state);
     renderSystemEvents(state);
     renderPhoenixIx(state);
+    const age = state.marksUpdatedAt ? Math.max(0, Math.round((Date.now() - new Date(state.marksUpdatedAt).getTime()) / 1000)) : null;
+    $('foot-left').textContent = `Data: Phoenix REST API · marks ${age === null ? 'not loaded' : `${age}s ago`}${state.marksStale ? ' (stale)' : ''} · Execution: paper book · Risk: local policy engine`;
     $('foot-right').textContent = `wallet ${short(state.wallet || 'not connected', 6)} · vault ${short(state.vault || '—', 4)} · ${state.attestedOnChain} memos`;
     if (!knownTurnIds.size) {
       (state.turns || []).slice().reverse().forEach((t) => {

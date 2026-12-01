@@ -63,8 +63,16 @@ export class Copilot {
     return this.events.slice(-20).reverse();
   }
 
+  private lastMarketError?: string;
+
   private async refresh(): Promise<void> {
-    await this.opts.markets.refresh();
+    try {
+      await this.opts.markets.refresh();
+      this.lastMarketError = undefined;
+    } catch (err) {
+      this.lastMarketError = (err as Error).message;
+      this.pushEvent('market-error', `Phoenix market data unavailable: ${this.lastMarketError}`);
+    }
   }
 
   private marketFor(symbol: string): MarketSpec | undefined {
@@ -233,6 +241,16 @@ export class Copilot {
 
     const marketSymbol = 'market' in intent ? intent.market : 'SOL';
     const market = this.marketFor(marketSymbol);
+    if (!market && this.lastMarketError) {
+      const decision: Decision = {
+        verdict: 'block',
+        intent,
+        checks: [{ id: 'market_data', label: 'Market data', status: 'block', detail: this.lastMarketError }],
+        explanation: `Phoenix market data is unavailable right now (${this.lastMarketError}), so I will not size an order against a stale price.`,
+        adjustments: [],
+      };
+      return this.finishTurn(started, text, parse, decision);
+    }
     if (!market) {
       const decision: Decision = {
         verdict: 'block',

@@ -115,6 +115,10 @@ export class MarketStore {
     return this.shockPct;
   }
 
+  get updatedAt(): number {
+    return this.lastRefresh;
+  }
+
   async refresh(force = false): Promise<void> {
     if (this.shockPct !== 0 && !force) return;
     if (!force && Date.now() - this.lastRefresh < 3_000 && this.markets.size) return;
@@ -131,6 +135,11 @@ export class MarketStore {
       }),
     );
     this.lastRefresh = Date.now();
+  }
+
+  /** True when the last successful refresh is older than the tolerance. */
+  isStale(maxAgeMs = 30_000): boolean {
+    return !this.lastRefresh || Date.now() - this.lastRefresh > maxAgeMs;
   }
 
   get(symbol: string): MarketSpec | undefined {
