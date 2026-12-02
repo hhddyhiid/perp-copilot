@@ -208,12 +208,8 @@ def main():
         "2 · A PLAIN-ENGLISH ORDER",
         "> long SOL 5 SOL at 3x, stop at 68",
     ]
-    for line in sections:
-        if "Market live" in line or "Leverage <= 5x" in line or "Notional <=" in line:
-            order_scene.append(line)
-        if "Risk at stop" in line or "Slippage <=" in line:
-            order_scene.append(line)
-    order_scene.append(find("Filled 5.0000"))
+    order_scene += [line for line in sections if line.strip().startswith("[pass")]
+    order_scene.append(find("Filled 5.0000", "(no fill)"))
 
     push_scene = [
         "3 · THE ENGINE PUSHES BACK",
@@ -254,7 +250,7 @@ def main():
         i, "A natural-language risk desk for Phoenix perpetuals on Solana")))
     plan.append((14 * FPS, lambda i, n: terminal_frame(
         order_scene,
-        "Type a sentence. A deterministic policy engine decides — ten hard checks, with the numbers shown.",
+        "Type a sentence. A deterministic policy engine decides — nine hard checks, with the numbers shown.",
         int(len(order_scene) * min(1.0, i / (n * 0.55)))))
     )
     plan.append((12 * FPS, lambda i, n: terminal_frame(

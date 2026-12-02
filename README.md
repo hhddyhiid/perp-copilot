@@ -34,7 +34,7 @@ the fact you can prove what the agent committed to and when.
 ## What it does
 
 - **Preview before you send.** The dashboard's `Preview` button runs the same
-  parse and the same ten checks, and shows the verdict without touching the book.
+  parse and the same nine checks, and shows the verdict without touching the book.
 - **Hard limits, not suggestions.** Leverage, notional, risk-at-stop, daily loss,
   position count, mandatory stop, stop-before-liquidation and slippage are
   enforced by code, with the numbers shown.
@@ -123,7 +123,7 @@ re-check the run without trusting this README.
 | Layer | File | What it does |
 |---|---|---|
 | Intent parser | `src/nlu/parser.ts` | Deterministic slot filling for English + Chinese. Records every slot it filled (`trace`) so the mapping is auditable. |
-| Hard risk engine | `src/risk/engine.ts` | Ten pre-trade checks, returns allow / adjust / block with the numbers behind each. |
+| Hard risk engine | `src/risk/engine.ts` | Nine pre-trade checks, returns allow / adjust / block with the numbers behind each. |
 | Phoenix margin math | `src/risk/margin.ts` | Leverage tiers, position margin, effective collateral, liquidation price, book-walking fill simulation. |
 | Market data | `src/market/phoenix.ts` | Live REST client: markets, mark price, order book, funding. |
 | Paper execution | `src/broker/paper.ts` | Fills at the venue's book, charges its fees, tracks PnL, stops, liquidation. |
