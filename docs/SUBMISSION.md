@@ -33,7 +33,7 @@ with a position without being trusted with your rules.
 Everything in this repository is new:
 
 - `src/nlu` — bilingual (English/Chinese) intent parser with slot-level audit trace
-- `src/risk` — 9-check hard policy engine, Phoenix margin/liquidation math, book-walking slippage
+- `src/risk` — 10-check hard policy engine, Phoenix margin/liquidation math, book-walking slippage
 - `src/broker` — paper execution at live venue prices with fees, PnL, stops, liquidation
 - `src/exec` — Phoenix order instruction construction via the official Rise SDK
 - `src/chain` — SPL collateral vault + per-decision memo attestations

@@ -16,7 +16,7 @@
  */
 
 import { randomUUID } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   Connection,
@@ -146,6 +146,15 @@ export class OnChainLedger {
 
   /** Creates the test collateral mint and the vault, and mints the starting balance. */
   async initCollateral(amount = 10_000): Promise<{ mint: string; vault: string; user: string; sig?: string }> {
+    // A local SVM is a fresh chain every time it starts, so accounts cached from
+    // an earlier run no longer exist. Forget them instead of sending transfers
+    // to a mint the cluster has never seen.
+    if (this.mint && !(await this.connection.getAccountInfo(this.mint))) {
+      this.mint = undefined;
+      this.vaultAta = undefined;
+      this.userAta = undefined;
+      rmSync(join(this.cfg.dir, 'keys', 'token.json'), { force: true });
+    }
     if (this.mint && this.vaultAta && this.userAta) {
       return { mint: this.mint.toBase58(), vault: this.vaultAta.toBase58(), user: this.userAta.toBase58() };
     }

@@ -14,7 +14,7 @@
  */
 
 import { spawn, type ChildProcess } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { Copilot } from '../src/agent/copilot.js';
@@ -26,6 +26,12 @@ const ROOT = process.cwd();
 const MODE = process.env.E2E_MODE === 'devnet' || process.argv.includes('--devnet') ? 'devnet' : 'local';
 const RPC = process.env.SOLANA_RPC_URL ?? (MODE === 'devnet' ? 'https://api.devnet.solana.com' : 'http://127.0.0.1:8899');
 const DATA_DIR = join(ROOT, MODE === 'devnet' ? 'state-devnet' : 'state-local');
+
+// The local cluster is a fresh chain on every boot: start from a clean slate so
+// a second run does not try to spend collateral the new chain has never seen.
+if (MODE === 'local' && !process.env.KEEP_STATE) {
+  rmSync(DATA_DIR, { recursive: true, force: true });
+}
 
 async function rpcHealth(url: string): Promise<boolean> {
   try {

@@ -383,6 +383,12 @@ export function evaluate(intent: Intent, ctx: RiskContext): Decision {
         adjustments,
       };
     }
+    checks.push({
+      id: 'stop_side',
+      label: 'Stop on the protective side',
+      status: 'pass',
+      detail: `A ${intent.side} stop at ${stop} sits ${intent.side === 'long' ? 'below' : 'above'} the mark (${mark.toFixed(2)})`,
+    });
   } else if (policy.requireStopLoss) {
     const distance = mark * (policy.defaultStopDistancePct / 100);
     stop = intent.side === 'long' ? mark - distance : mark + distance;

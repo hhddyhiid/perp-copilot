@@ -250,7 +250,7 @@ def main():
         i, "A natural-language risk desk for Phoenix perpetuals on Solana")))
     plan.append((14 * FPS, lambda i, n: terminal_frame(
         order_scene,
-        "Type a sentence. A deterministic policy engine decides — nine hard checks, with the numbers shown.",
+        "Type a sentence. A deterministic policy engine decides — ten hard checks, with the numbers shown.",
         int(len(order_scene) * min(1.0, i / (n * 0.55)))))
     )
     plan.append((12 * FPS, lambda i, n: terminal_frame(
