@@ -12,7 +12,7 @@ on-chain attestations and the real Phoenix instruction. Below: the same desk aft
 the stop fires on its own — `docs/screenshots/dashboard-stop.png`.*
 
 **Live demo:** <https://check.amerb.com/perp/> — no wallet, no signup, live
-Phoenix prices, paper fills.  
+Phoenix prices, paper fills (hosted on a small box; see [docs/DEPLOY.md](docs/DEPLOY.md)).  
 **Walkthrough (93 s):** [`docs/demo.mp4`](docs/demo.mp4) — the terminal demo, the
 desk, and the local-SVM evidence, captured from this repo's own output.
 
