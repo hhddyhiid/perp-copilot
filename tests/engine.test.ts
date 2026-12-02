@@ -146,3 +146,21 @@ test('closing does not require free margin and never opens risk', () => {
   const d = evaluate({ kind: 'close', market: 'SOL', fraction: 0.5, orderType: 'market' }, ctx(account));
   assert.equal(d.verdict, 'allow');
 });
+
+test('a check that passes is still reported, with its number', () => {
+  const d = evaluate(
+    { kind: 'open', market: 'SOL', side: 'long', orderType: 'market', sizeBase: 5, leverage: 3, stopLoss: 98 },
+    ctx(flat()),
+  );
+  assert.equal(d.verdict, 'allow', JSON.stringify(d.checks.map((c) => [c.id, c.status])));
+  const stopSide = d.checks.find((c) => c.id === 'stop_side');
+  assert.ok(stopSide, 'stop_side check must be reported even when it passes');
+  assert.equal(stopSide.status, 'pass');
+  assert.match(stopSide.detail, /below the mark/);
+  // Every policy line the docs promise is present in the log.
+  assert.deepEqual(
+    d.checks.map((c) => c.id),
+    // No order book in this fixture, so the slippage line is not part of it.
+    ['market', 'max_leverage', 'notional_cap', 'position_count', 'daily_loss', 'free_margin', 'stop_side', 'liq_buffer', 'risk_per_trade'],
+  );
+});

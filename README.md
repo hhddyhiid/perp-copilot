@@ -187,7 +187,7 @@ number.
 ## Tests
 
 ```bash
-npm test        # 39 tests, node:test, no test framework dependency
+npm test        # 40 tests, node:test, no test framework dependency
 ```
 
 Covered: English/Chinese parsing (including "close half", percentage closes,

@@ -38,7 +38,7 @@ Everything in this repository is new:
 - `src/exec` — Phoenix order instruction construction via the official Rise SDK
 - `src/chain` — SPL collateral vault + per-decision memo attestations
 - `web/` — dashboard (position, risk meters, hard limits, agent log, attestations)
-- `tests/` — 39 tests, including the two margin examples from Phoenix's own docs
+- `tests/` — 40 tests, including the two margin examples from Phoenix's own docs
 - `scripts/` — demo, local-SVM end-to-end, devnet end-to-end, evidence generator
 
 ## Tech stack
@@ -61,7 +61,7 @@ TypeScript (Node 22), `@solana/web3.js`, `@solana/spl-token`, `@ellipsis-labs/ri
 | Real users and a real problem | README §The problem; policy engine defaults; the adjust/block transcripts |
 | End-to-end runnable demo | `npm run demo` (60 s), `npm run e2e:local` / `e2e:devnet` (real transactions), dashboard screenshot |
 | Why it has to be Solana | README §Why Solana; memo attestations cost ~5,000 lamports; SPL collateral vault; Phoenix itself |
-| Execution quality | 39 tests; Phoenix doc examples asserted; typed end-to-end; copy-on-write state; failure-mode table in ARCHITECTURE.md §7 |
+| Execution quality | 40 tests; Phoenix doc examples asserted; typed end-to-end; copy-on-write state; failure-mode table in ARCHITECTURE.md §7 |
 
 ## Honest limitations (state them before a judge finds them)
 
