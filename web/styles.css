@@ -211,6 +211,10 @@ html, body {
   color: var(--amber); background: var(--amber-dim); border: 1px solid rgba(255,196,107,0.25);
 }
 .banner.show { display: block; }
+.banner.info {
+  color: #b49bff; background: rgba(180, 155, 255, 0.09);
+  border-color: rgba(180, 155, 255, 0.22);
+}
 
 @media (max-width: 1020px) {
   .grid { grid-template-columns: 1fr; }

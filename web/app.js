@@ -31,7 +31,7 @@ function toast(msg) {
 }
 
 async function getState() {
-  const res = await fetch('/api/state', { cache: 'no-store' });
+  const res = await fetch('api/state', { cache: 'no-store' });
   if (!res.ok) throw new Error('state failed');
   return res.json();
 }
@@ -52,8 +52,11 @@ function renderTicker(state) {
     .join('');
   const pill = $('cluster-pill');
   const onChain = state.attestedOnChain > 0;
-  pill.textContent = `${state.cluster}${onChain ? '' : ' · unattested'}`;
-  pill.className = `pill${state.cluster.includes('paper') ? '' : ' warn'}`;
+  const paper = !state.wallet;
+  pill.textContent = paper
+    ? 'paper \u00b7 live phoenix data'
+    : `${state.cluster}${onChain ? ' \u00b7 attested' : ' \u00b7 0 attested'}`;
+  pill.className = `pill${paper || onChain ? '' : ' warn'}`;
 }
 
 function positionCard(p, state) {
@@ -149,6 +152,11 @@ function renderPolicy(state) {
 function renderAttestations(state) {
   const events = (state.events || []).filter((e) => e.kind === 'attest');
   $('attest-count').textContent = `${state.attestedOnChain} on chain`;
+  if (!state.wallet) {
+    $('attest-count').textContent = 'no RPC on this instance';
+    $('attest').innerHTML = `<div class="empty">This hosted instance runs without a Solana RPC, so it writes no memos — it is the paper view of the desk. Run <code>npm run e2e:local</code> (or <code>e2e:devnet</code>) to see real memo transactions read back from chain: <code>docs/EVIDENCE.local.md</code>.</div>`;
+    return;
+  }
   if (!events.length) {
     $('attest').innerHTML = `<div class="empty">Nothing attested yet. Each executed command writes one memo transaction.</div>`;
     return;
@@ -252,7 +260,7 @@ async function sendCommand(text) {
   const btn = $('cmd-send');
   btn.disabled = true;
   try {
-    const res = await fetch('/api/command', {
+    const res = await fetch('api/command', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ text }),
@@ -282,9 +290,13 @@ async function refresh() {
     const banner = $('demo-banner');
     if (state.demoShock) {
       banner.classList.add('show');
+      banner.classList.remove('info');
       banner.textContent = `Simulated price scenario (${(state.demoShock * 100).toFixed(1)}%) - demo only. Live Phoenix marks are untouched; this drives the paper book to show the stop and liquidation logic firing.`;
+    } else if (!state.wallet) {
+      banner.classList.add('show', 'info');
+      banner.textContent = 'Public demo: Phoenix mark prices, book depth and fees are real; the fills are paper and nothing here is sent to an exchange. Type a command below, or press a chip.';
     } else {
-      banner.classList.remove('show');
+      banner.classList.remove('show', 'info');
     }
     renderPosition(state);
     renderRisk(state);
@@ -320,7 +332,7 @@ function init() {
     btn.disabled = true;
     out.textContent = 'reading each memo back from its transaction…';
     try {
-      const res = await fetch('/api/verify', { cache: 'no-store' });
+      const res = await fetch('api/verify', { cache: 'no-store' });
       const data = await res.json();
       if (!data.onChainAvailable) {
         out.innerHTML = '<span class="bad">no ledger connected</span> — start with SOLANA_RPC_URL to verify on chain';
@@ -339,7 +351,7 @@ function init() {
     if (!text) return;
     const out = $('latency-hint');
     try {
-      const res = await fetch('/api/preview', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) });
+      const res = await fetch('api/preview', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) });
       const data = await res.json();
       out.textContent = `preview · ${data.decision.verdict}`;
       renderTurn({ id: `preview-${Date.now()}`, ts: new Date().toISOString(), userText: `${text}  (preview, nothing executed)`, parse: data.parse, decision: data.decision, latencyMs: 0 }, true);

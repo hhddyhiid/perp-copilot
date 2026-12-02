@@ -11,6 +11,11 @@ the market moves.
 on-chain attestations and the real Phoenix instruction. Below: the same desk after
 the stop fires on its own — `docs/screenshots/dashboard-stop.png`.*
 
+**Live demo:** <https://check.amerb.com/perp/> — no wallet, no signup, live
+Phoenix prices, paper fills.  
+**Walkthrough (93 s):** [`docs/demo.mp4`](docs/demo.mp4) — the terminal demo, the
+desk, and the local-SVM evidence, captured from this repo's own output.
+
 ---
 
 ## The problem
@@ -54,6 +59,18 @@ copilot ▸ parsed    market=SOL side=long sizeBase=5 leverage=3 stopLoss=68
 Then, with nobody typing anything, the monitor loop watches the mark against
 every stop, closes the position when it is hit, and writes the exit as its own
 memo.
+
+## What is real, and what is paper
+
+Judges ask this first, so here it is before the screenshots.
+
+| | |
+|---|---|
+| **Real** | Phoenix mark prices, order book depth, leverage tiers, taker fees and margin formulas, read from the venue's REST API every few seconds |
+| **Real** | The Phoenix order instruction the copilot builds for each fill (official Rise SDK, 10 accounts), shown in the dashboard and in every log line |
+| **Real** | The Solana memo written for every executed decision, and the SPL collateral vault read back from chain — when an RPC is configured. `docs/EVIDENCE.local.md` has the transactions |
+| **Paper** | The fill itself: it walks the *live* book at the venue's fees, but is not submitted to the exchange. Submitting needs a funded Phoenix trader account (`POST /v1/exchange/build-register-ixs`); the instruction for it is already built by `src/exec` |
+| **Paper** | Position bookkeeping, PnL and liquidation math run locally against the venue's formulas; the -6% / -8% price shock used to show stops firing is a labelled demo scenario |
 
 ## Quickstart (60 seconds, no keys, no funds)
 

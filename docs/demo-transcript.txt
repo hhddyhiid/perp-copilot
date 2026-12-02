@@ -1,0 +1,57 @@
+no SOLANA_RPC_URL set: paper path only (no on-chain collateral or attestations)
+live Phoenix marks: ETH 1659.80 · SOL 71.36 · BTC 59239.00
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE SETUP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+A trader opens a chat with the copilot and sets a hard policy. Nothing below
+can exceed: 5x leverage, $3,000 notional, 1.5% of equity at the stop,
+mandatory stop, 8% cushion before liquidation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1 · FUND
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+> show status
+  Flat. Equity $2500.00, 0 attested decisions on chain.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2 · A PLAIN-ENGLISH ORDER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+> long SOL 5 SOL at 3x, stop at 68
+  [pass    ] Market live — SOL active at 71.36 (Phoenix crypto)
+  [pass    ] Leverage <= 5x — 3.0x (venue tier allows 25x)
+  [pass    ] Notional <= $3,000.00 — $356.80
+  [pass    ] Max 3 positions — 0 open
+  [pass    ] Daily loss <= 5% — +0.00% today
+  [pass    ] Free margin — Needs $14.27 of $2,500.00 free
+  [pass    ] Stop 8% before liquidation — No liquidation price at this size: collateral covers the whole notional
+  [pass    ] Risk at stop <= 1.5% — Risk $17.05 (0.7%)
+  [pass    ] Slippage <= 60 bps — 3 bps at 71.38 for 5.000 SOL
+  Long 5.0000 SOL — $356.80 notional at 3.0x (venue requires $14.27 initial margin). Stop 68.00: max loss $17.05 (0.7% of equity). No liquidation price at this size: the escrowed collateral covers the whole notional. All hard limits pass.
+  Filled 5.0000 SOL @ 71.38 (2.8 bps slippage, fee $0.12). Phoenix instruction built: 10 accounts.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3 · THE ENGINE PUSHES BACK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+> long SOL 20 SOL at 12x
+  [adjusted] Leverage <= 5x — Asked 12x; venue tier allows 25x, policy allows 5x -> 5x
+  [adjusted] Stop loss required — Auto stop at 69.22 (3% from mark)
+  Long 8.3333 SOL — $594.67 notional at 5.0x (venue requires $23.79 initial margin). Stop 69.22: max loss $18.26 (0.7% of equity). No liquidation price at this size: the escrowed collateral covers the whole notional. Adjusted: Size reduced to keep 5x instead of 12x. No stop in the command, so I attached the policy default 3% stop at 69.22.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4 · WHAT THE DESK LOOKS LIKE NOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  LONG 13.333 SOL @ 71.38 · mark 71.36 · uPnL $-0.27 · stop 69.2192 · liq none
+  equity $2499.40 · exposure $951.47 · margin used $38.06 · attested 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5 · A 6% DROP: THE STOP FIRES WITHOUT BEING ASKED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  mark moved -6.0% (demo scenario; live Phoenix marks are untouched)
+  stop hit on SOL: closed at 67.08 · attestation none
+  equity $2442.00 · positions 0 · attested 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6 · THE RECEIPT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  (paper path: no on-chain attestations - start with SOLANA_RPC_URL set to write them)
