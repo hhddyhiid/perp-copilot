@@ -66,6 +66,8 @@ html, body {
   padding: 6px 10px; border-radius: 999px; white-space: nowrap;
 }
 .pill.warn { color: var(--amber); background: var(--amber-dim); border-color: rgba(255, 196, 107, 0.25); }
+a.pill { text-decoration: none; }
+a.pill:hover { border-color: rgba(110, 242, 176, 0.5); }
 
 /* layout ------------------------------------------------------------------ */
 .grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-top: 18px; align-items: start; }

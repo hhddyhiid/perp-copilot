@@ -13,8 +13,9 @@ the stop fires on its own — `docs/screenshots/dashboard-stop.png`.*
 
 **Live demo:** <https://check.amerb.com/perp/> — no wallet, no signup, live
 Phoenix prices, paper fills (hosted on a small box; see [docs/DEPLOY.md](docs/DEPLOY.md)).  
-**Walkthrough (93 s):** [`docs/demo.mp4`](docs/demo.mp4) — the terminal demo, the
-desk, and the local-SVM evidence, captured from this repo's own output.
+**Walkthrough (85 s):** <https://check.amerb.com/perp/demo.mp4> — the terminal demo, the
+desk, and the on-chain evidence, captured from this repo's own output
+(same file in the repo: [`docs/demo.mp4`](docs/demo.mp4)).
 
 ---
 
@@ -68,7 +69,7 @@ Judges ask this first, so here it is before the screenshots.
 |---|---|
 | **Real** | Phoenix mark prices, order book depth, leverage tiers, taker fees and margin formulas, read from the venue's REST API every few seconds |
 | **Real** | The Phoenix order instruction the copilot builds for each fill (official Rise SDK, 10 accounts), shown in the dashboard and in every log line |
-| **Real** | The Solana memo written for every executed decision, and the SPL collateral vault read back from chain — when an RPC is configured. `docs/EVIDENCE.local.md` has the transactions |
+| **Real** | The Solana memo written for every executed decision, and the SPL collateral vault read back from chain — when an RPC is configured. Real transactions on **Solana devnet**: `docs/EVIDENCE.devnet.md` (5 txs, 3/3 memos re-read from chain); the local-SVM run is in `docs/EVIDENCE.local.md` |
 | **Paper** | The fill itself: it walks the *live* book at the venue's fees, but is not submitted to the exchange. Submitting needs a funded Phoenix trader account (`POST /v1/exchange/build-register-ixs`); the instruction for it is already built by `src/exec` |
 | **Paper** | Position bookkeeping, PnL and liquidation math run locally against the venue's formulas; the -6% / -8% price shock used to show stops firing is a labelled demo scenario |
 
@@ -94,12 +95,17 @@ Every collateral movement and every decision can be a real Solana transaction.
 bash scripts/install-surfpool.sh
 npm run e2e:local        # funds a wallet, mints test USDC, deposits, trades, attests, verifies every memo
 
-# devnet (needs ~1 SOL of devnet SOL for fees)
+# devnet (needs a little devnet SOL for fees; a 0.5 SOL faucet claim is plenty)
 npm run e2e:devnet       # prints the wallet to fund, then runs the same script
 ```
 
 Both write `docs/EVIDENCE.<cluster>.md` with every signature, so a reviewer can
 re-check the run without trusting this README.
+
+Devnet run: 2026-12-03 — 5 transactions, 3 memos verified on chain.
+See [docs/EVIDENCE.devnet.md](docs/EVIDENCE.devnet.md). Every one of those
+signatures is a finalized devnet transaction; e.g. the order attestation
+<https://explorer.solana.com/tx/2VtXahx93LeHhSYMXJEaGQDw5c87NfiyLtdoKQYxkCv2tmZAw8asczZavgQYRwszEr7rehHvsrURxcMdjvySULiH?cluster=devnet>.
 
 ## Why Solana, and why Phoenix
 

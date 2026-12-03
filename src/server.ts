@@ -5,7 +5,7 @@
  */
 
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { existsSync, readFileSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Copilot } from './agent/copilot.js';
@@ -34,16 +34,44 @@ const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.json': 'application/json',
+  '.mp4': 'video/mp4',
 };
 
-function serveStatic(pathname: string, res: ServerResponse): boolean {
+function serveStatic(pathname: string, res: ServerResponse, range?: string): boolean {
   if (pathname === '/' || pathname === '') pathname = '/index.html';
   const rel = normalize(pathname).replace(/^(\.\.[/\\])+/, '');
   const file = join(WEB_ROOT, rel);
   if (!file.startsWith(WEB_ROOT) || !existsSync(file)) return false;
-  const body = readFileSync(file);
-  res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
-  res.end(body);
+  const type = MIME[extname(file)] ?? 'application/octet-stream';
+  // Video players seek with byte ranges; everything else here is small enough
+  // to send whole.
+  if (range) {
+    const size = statSync(file).size;
+    const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+    const start = m && m[1] ? Number(m[1]) : 0;
+    const end = m && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+    if (!m || Number.isNaN(start) || start > end) {
+      res.writeHead(416, { 'content-range': `bytes */${size}` });
+      res.end();
+      return true;
+    }
+    res.writeHead(206, {
+      'content-type': type,
+      'content-range': `bytes ${start}-${end}/${size}`,
+      'accept-ranges': 'bytes',
+      'content-length': String(end - start + 1),
+      'cache-control': 'public, max-age=300',
+    });
+    createReadStream(file, { start, end }).pipe(res);
+    return true;
+  }
+  res.writeHead(200, {
+    'content-type': type,
+    'content-length': String(statSync(file).size),
+    'accept-ranges': 'bytes',
+    'cache-control': 'no-store',
+  });
+  res.end(readFileSync(file));
   return true;
 }
 
@@ -153,7 +181,7 @@ async function main(): Promise<void> {
         const turn = await copilot.handle(text);
         return json(res, 200, { turn, state: copilot.summary() });
       }
-      if (req.method === 'GET' && serveStatic(url.pathname, res)) return;
+      if (req.method === 'GET' && serveStatic(url.pathname, res, req.headers.range)) return;
       json(res, 404, { error: 'not_found' });
     } catch (err) {
       console.error('request failed', err);

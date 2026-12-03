@@ -111,7 +111,7 @@ async function main(): Promise<void> {
     if (!funded.ok && MODE === 'devnet') {
       const waitSeconds = Number(process.env.E2E_WAIT_SECONDS ?? 0);
       push('');
-      push(`Fund this wallet with ~1 devnet SOL, then the script continues by itself:`);
+      push(`Fund this wallet with any devnet SOL (a 0.5 SOL faucet claim is plenty), then the script continues by itself:`);
       push(`  wallet: ${ledger.address}`);
       push(`  faucet: https://faucet.solana.com (devnet, any amount)`);
       if (waitSeconds > 0) {

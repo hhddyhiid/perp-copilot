@@ -1,4 +1,8 @@
-# 90-second demo script
+# Demo script (the recorded cut runs 85 s)
+
+The recorded file is `docs/demo.mp4` (85 s, 720p, 3.8 MB) and is served at
+<https://check.amerb.com/perp/demo.mp4>; `scripts/make-demo-video.py`
+regenerates it from the repo's own output.
 
 Record at 1440×900 (the dashboard is responsive but the wide layout shows the
 three-column story best). Terminal font ≥ 14 pt. Everything on screen is real;

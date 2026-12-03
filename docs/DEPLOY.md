@@ -67,6 +67,10 @@ scp /tmp/perp.tgz root@<host>:/opt/perp-copilot/
 ssh root@<host> 'cd /opt/perp-copilot && tar -xzf perp.tgz && rm perp.tgz && systemctl restart perp-copilot'
 ```
 
+The walkthrough video is served as a static file: `web/demo.mp4` (copied from
+`docs/demo.mp4` at deploy time, gitignored). The server answers byte ranges, so
+the browser player can seek: <https://check.amerb.com/perp/demo.mp4>.
+
 `CLUSTER`, `SOLANA_RPC_URL` and `DATA_DIR` are environment variables of the
 unit; adding an RPC turns attestations on, and the dashboard switches from
 `paper · live phoenix data` to `<cluster> · N attested`.

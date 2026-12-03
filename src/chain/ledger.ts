@@ -123,7 +123,12 @@ export class OnChainLedger {
   }
 
   /** Local clusters have a faucet; a public devnet wallet must be funded first. */
-  async ensureFeeSol(min = 2): Promise<{ ok: boolean; balance: number; message: string }> {
+  /**
+   * Devnet faucets hand out 0.5 SOL per claim and a full e2e run spends well
+   * under 0.05, so the default floor is a fraction of a SOL rather than the
+   * 2 SOL a local validator can airdrop instantly.
+   */
+  async ensureFeeSol(min = 0.05): Promise<{ ok: boolean; balance: number; message: string }> {
     let balance = await this.solBalance();
     if (balance >= min) return { ok: true, balance, message: 'already funded' };
     if (this.cfg.cluster === 'local') {
